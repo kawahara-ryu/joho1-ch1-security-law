@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拒否柴警備の情報社会サバイバル（高校情報I 第1章 p.18〜p.23 体験型）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;900&family=JetBrains+Mono:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+    <link rel="stylesheet" href="./style.css?v=shiba_ms_2.0">
+</head>
+
+<body>
+    <!-- ミリタリー筐体トップヘッダー -->
+    <header class="sec-header">
+        <div class="sec-brand">
+            <img src="./avatar_shiba.svg" alt="シバ警備長" class="hdr-avatar">
+            <div class="brand-text">
+                <span class="brand-sub">CYBER SLUG DEFENSE // 高校「情報I」第1章 (p.18〜p.23)</span>
+                <span class="brand-main">拒否柴警備の情報社会サバイバル</span>
+            </div>
+        </div>
+        <div class="hdr-actions">
+            <button type="button" id="btn-suite-mock" class="btn-hdr btn-tora">📋 共通テスト演習</button>
+            <button type="button" id="btn-suite-hub" class="btn-hdr btn-tora">🔥 特訓＆推し</button>
+            <button type="button" id="btn-tora" class="btn-hdr btn-tora">📘 虎の巻</button>
+            <button type="button" id="btn-bgm" class="btn-hdr btn-audio" aria-pressed="false">🎵 BGM: OFF</button>
+            <button type="button" id="btn-se" class="btn-hdr btn-audio is-on" aria-pressed="true">🔊 SE: ON</button>
+            <button type="button" id="btn-home" class="btn-hdr btn-home">🏠 表紙</button>
+        </div>
+    </header>
+
+    <!-- メタルスラッグ風 ミリタリー金属プレートHUD -->
+    <div class="ms-hud-bar" id="ms-hud-bar">
+        <div class="ms-hud-inner">
+            <div class="ms-plate ms-score-plate">
+                <span class="ms-lbl">1UP SCORE</span>
+                <span class="ms-val" id="ms-score-val">000000</span>
+            </div>
+            <div class="ms-plate ms-arms-plate">
+                <span class="ms-lbl">ARMS</span>
+                <span class="ms-val" id="ms-arms-val">H-FIREWALL</span>
+            </div>
+            <div class="ms-plate ms-bomb-plate">
+                <span class="ms-lbl">BOMB</span>
+                <span class="ms-val" id="ms-bomb-val">10</span>
+            </div>
+            <div class="ms-plate ms-pow-plate">
+                <span class="ms-lbl">POW RESCUED</span>
+                <span class="ms-val" id="ms-pow-val">0 / 5</span>
+            </div>
+            <div class="ms-go-sign" id="ms-go-sign" aria-live="polite">
+                <span class="go-arrow">READY</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5ミッション進行バー -->
+    <nav class="stage-nav" aria-label="ミッション選択">
+        <div class="nav-track">
+            <button type="button" class="nav-pill" id="nav-1" onclick="jumpToStage(1)">
+                <span class="nav-num">MISSION 1</span>
+                <span class="nav-lbl">🔐 個人情報＆オプトイン</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-2" onclick="jumpToStage(2)">
+                <span class="nav-num">MISSION 2</span>
+                <span class="nav-lbl">📸 SNS防衛＆肖像権</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-3" onclick="jumpToStage(3)">
+                <span class="nav-num">MISSION 3</span>
+                <span class="nav-lbl">🎣 詐欺メール＆フィルタ</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-4" onclick="jumpToStage(4)">
+                <span class="nav-num">MISSION 4</span>
+                <span class="nav-lbl">🛡️ PW強度＆二要素認証</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-5" onclick="jumpToStage(5)">
+                <span class="nav-num">FINAL WAVE</span>
+                <span class="nav-lbl">👾 CRT昇進試験 8問</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- フローティング・ミリタリーコールアウト（THANK YOU! / MISSION COMPLETE!） -->
+    <div id="ms-callout" class="ms-callout" aria-live="polite"></div>
+
+    <main class="sec-main">
+        <!-- 画面0: タイトル -->
+        <section id="screen-title" class="screen active">
+            <div class="title-card steel-plate">
+                <div class="ms-marquee">
+                    <span class="ms-tag-red">MISSION START // FREE PLAY</span>
+                    <span class="ms-tag-gold">SHIBA SLUG: INFO-I</span>
+                    <span class="ms-tag-green">p.18〜p.23</span>
+                </div>
+                <div class="hero-frame">
+                    <img src="./hero_shiba.svg" alt="拒否柴シバ警備長とハミーとおにぎりくん" class="hero-img">
+                </div>
+                <h1 class="title-heading">拒否柴警備の情報社会サバイバル</h1>
+                <p class="title-lead">
+                    <strong>個人情報・匿名加工・SNS特定班防衛・フィッシング・フィルタリング・二要素認証</strong>を4大サバイバル任務 ＋
+                    <strong>CRTインベーダー昇進試験8問</strong>で迎撃せよ！
+                </p>
+                <div class="mutter-strip">
+                    <img src="./avatar_shiba.svg" alt="シバ警備長" class="mutter-icon">
+                    <p><strong>シバ警備長：</strong>「散歩は全力で拒否するワン…でも情報漏えいすると散歩3時間延長だから仕方なく出撃するワン…」</p>
+                </div>
+                <div class="title-cta">
+                    <button type="button" id="btn-start-game" class="btn-primary guide-glow"
+                        onclick="startSurvival()">🪖 MISSION 1 START！（出撃するワン）</button>
+                    <button type="button" class="btn-outline" onclick="openToraModal(0)">📘 まずは虎の巻（作戦資料）</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION 1 (LAB 1): 個人情報4分類 ＆ オプトイン/Cookie実験 -->
+        <section id="screen-stage1" class="screen">
+            <div class="stage-card steel-plate">
+                <div class="stage-head">
+                    <span class="stage-tag">MISSION 1 / 5 // p.18・p.20〜21</span>
+                    <h2>🔐 個人情報金庫仕分け ＆ オプトイン・Cookie実験室</h2>
+                    <p>下の<strong>2つの作戦（STEP 1 ＆ STEP 2）</strong>を達成して機密金庫を防衛せよ！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l1-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ①：</strong>4つの個人情報カードを正しい金庫スロットへ仕分けて鑑定！</span>
+                    </div>
+                    <div class="mission-pill" id="l1-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ②：</strong>オプトイン/オプトアウト ＆ Cookie の2問チェックに正解！ (<span
+                                id="l1-q-score">0</span> / 2)</span>
+                    </div>
+                </div>
+
+                <div class="mutter-strip">
+                    <img src="./avatar_hammy.svg" alt="ハミー" class="mutter-icon">
+                    <p><strong>ハミー監察員：</strong>「『匿名加工情報』と『仮名加工情報』は名前が似てるけど、第三者提供できるのは片方だけチュー！」</p>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon">STEP 1：上のカードをタップ → 下の正しい金庫をタップして仕分けよう！</div>
+                    <div class="sort-pool" id="l1-parts-pool"></div>
+                    <div class="sort-slots" id="l1-slots-grid"></div>
+                    <div class="step-action-row">
+                        <button type="button" id="l1-verify-btn" class="btn-action" onclick="verifyLab1Sort()"
+                            disabled>🔍 金庫の仕分けを鑑定する！</button>
+                        <div id="l1-sort-feedback" class="inline-fb"></div>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon ribbon-gold">STEP 2：オプトイン vs オプトアウト ＆ Cookie 実戦チェック（全2問）</div>
+                    <div class="cookie-sim-row">
+                        <div class="sim-mini-card">
+                            <span class="mini-tag">方式比較レーダー</span>
+                            <div class="toggle-demo-btns">
+                                <button type="button" id="btn-demo-optin" class="demo-chip active"
+                                    onclick="showOptDemo('in')">✅ オプトイン</button>
+                                <button type="button" id="btn-demo-optout" class="demo-chip"
+                                    onclick="showOptDemo('out')">🚫 オプトアウト</button>
+                                <button type="button" id="btn-demo-cookie" class="demo-chip"
+                                    onclick="showOptDemo('cookie')">🍪 Cookie</button>
+                            </div>
+                            <div id="l1-demo-desc" class="demo-desc-box">
+                                <strong>オプトイン（事前許諾方式）：</strong>「メルマガを受け取りますか？」に利用者がチェックを入れて<strong>事前に同意</strong>してから初めて配信が始まる方式！
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-inline-card">
+                        <div class="qi-head">
+                            <span id="l1-q-counter">チェック 1 / 2</span>
+                            <span id="l1-q-status">正解を選ぼう！</span>
+                        </div>
+                        <p id="l1-q-text" class="qi-text"></p>
+                        <div id="l1-q-opts" class="qi-opts"></div>
+                        <div id="l1-q-fb" class="inline-fb"></div>
+                        <div id="l1-q-next-row" class="step-action-row" style="display:none;">
+                            <button type="button" id="btn-l1-q-next" class="btn-action" onclick="nextLab1Quiz()">次のチェックへ
+                                ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l1-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：STEP 1（仕分け鑑定）と STEP 2（2問チェック）を両方クリアしよう！</div>
+                    <button type="button" id="l1-next-btn" class="btn-success" onclick="goToStage(2)"
+                        style="display:none;">GO! → MISSION 2（SNS防衛＆肖像権）へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION 2 (LAB 2): SNS特定班防衛マスキング ＋ 肖像権 vs パブリシティ権 -->
+        <section id="screen-stage2" class="screen">
+            <div class="stage-card steel-plate">
+                <div class="stage-head">
+                    <span class="stage-tag">MISSION 2 / 5 // p.19（捕虜救出作戦）</span>
+                    <h2>📸 SNS特定班防衛ラボ 〜危険5か所マスキング＆肖像権〜</h2>
+                    <p>うっかりおにぎりくんが投稿ボタンを押す前に、<strong>個人情報＆プライバシーの危険箇所5つ</strong>を完全消去せよ！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l2-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ①：</strong>SNS投稿に潜む危険5か所をすべてタップで消去！ (<span id="l2-mask-count">0</span> /
+                            5)</span>
+                    </div>
+                    <div class="mission-pill" id="l2-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ②：</strong>肖像権 vs パブリシティ権 2問判定に正解！ (<span id="l2-q-score">0</span> /
+                            2)</span>
+                    </div>
+                </div>
+
+                <div class="lab2-grid">
+                    <div class="lab-box">
+                        <div class="step-ribbon">STEP 1：赤い危険枠5つをタップして黒塗り迎撃しよう！</div>
+                        <div class="sns-card">
+                            <div class="sns-top">
+                                <span class="sns-user">🍙 うっかりおにぎり @onigiri_jk</span>
+                                <span class="sns-badge-risk" id="l2-risk-badge">特定リスク 100%</span>
+                            </div>
+                            <div class="risk-meter-track">
+                                <div id="l2-risk-fill" class="risk-meter-fill" style="width:100%;"></div>
+                            </div>
+
+                            <div class="sns-photo-stage">
+                                <div class="sns-scene-label">📷 カフェ帰り＆自宅デスクの自撮り写真</div>
+                                <button type="button" class="mask-spot spot-gps guide-glow" data-spot="gps"
+                                    onclick="maskSpot('gps', this)">
+                                    <span class="spot-raw">📍 Exifジオタグ ON（北緯35.68° 東経139.76°）</span>
+                                    <span class="spot-safe">🛡️ ジオタグ完全削除済み！</span>
+                                </button>
+                                <button type="button" class="mask-spot spot-pole" data-spot="pole"
+                                    onclick="maskSpot('pole', this)">
+                                    <span class="spot-raw">⚡ 窓の外の電柱プレート「桜ヶ丘3-12」</span>
+                                    <span class="spot-safe">🛡️ 電柱モザイク完了！</span>
+                                </button>
+                                <button type="button" class="mask-spot spot-friend" data-spot="friend"
+                                    onclick="maskSpot('friend', this)">
+                                    <span class="spot-raw">👧 無許可で写り込んだ友達の顔</span>
+                                    <span class="spot-safe">🛡️ スタンプで顔隠し（肖像権保護）！</span>
+                                </button>
+                                <button type="button" class="mask-spot spot-id" data-spot="idcard"
+                                    onclick="maskSpot('idcard', this)">
+                                    <span class="spot-raw">🪪 机の上の学生証（氏名・生年月日）</span>
+                                    <span class="spot-safe">🛡️ 学生証を黒塗り完了！</span>
+                                </button>
+                                <button type="button" class="mask-spot spot-med" data-spot="med"
+                                    onclick="maskSpot('med', this)">
+                                    <span class="spot-raw">💊 病院の薬袋（持病名＝要配慮個人情報）</span>
+                                    <span class="spot-safe">🛡️ 薬袋を完全非表示化！</span>
+                                </button>
+                            </div>
+                            <div id="l2-mask-log" class="inline-fb show info">💡 赤い危険枠をタップして迎撃すると、なぜ危ないかの解説が表示されるワン！
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lab-box">
+                        <div class="step-ribbon ribbon-gold">STEP 2：肖像権 vs パブリシティ権 ＆ 忘れられる権利（全2問）</div>
+                        <div class="compare-mini">
+                            <div><strong>📷 肖像権：</strong>一般人も含む「自分の顔や姿を無断撮影・公開されない<strong>人格的利益</strong>」</div>
+                            <div><strong>🌟 パブリシティ権：</strong>有名人の顔や名前が持つ顧客吸引力（グッズ販売等）を守る<strong>財産的利益</strong></div>
+                        </div>
+                        <div class="quiz-inline-card">
+                            <div class="qi-head">
+                                <span id="l2-q-counter">判定 1 / 2</span>
+                                <span id="l2-q-status">当てはまる権利を選ぼう！</span>
+                            </div>
+                            <p id="l2-q-text" class="qi-text"></p>
+                            <div id="l2-q-opts" class="qi-opts"></div>
+                            <div id="l2-q-fb" class="inline-fb"></div>
+                            <div id="l2-q-next-row" class="step-action-row" style="display:none;">
+                                <button type="button" id="btn-l2-q-next" class="btn-action"
+                                    onclick="nextLab2Quiz()">次の判定へ ▶</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l2-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：危険5か所マスキングと権利判定2問を両方クリアしよう！</div>
+                    <button type="button" id="l2-next-btn" class="btn-success" onclick="goToStage(3)"
+                        style="display:none;">GO! → MISSION 3（詐欺＆フィルタ）へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION 3 (LAB 3): フィッシング詐欺鑑定 ＆ ブラックリスト/ホワイトリスト実験 -->
+        <section id="screen-stage3" class="screen">
+            <div class="stage-card steel-plate">
+                <div class="stage-head">
+                    <span class="stage-tag">MISSION 3 / 5 // p.22〜p.23</span>
+                    <h2>🎣 詐欺メール迎撃 ＆ フィルタリング防衛実験室</h2>
+                    <p>偽リンクの罠（フィッシング・ワンクリック詐欺）と、有害サイト遮断（ブラックリスト vs ホワイトリスト）を撃破せよ！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l3-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ①：</strong>スマホに届く3件の通知を鑑定して迎撃しよう！ (<span id="l3-mail-score">0</span> /
+                            3)</span>
+                    </div>
+                    <div class="mission-pill" id="l3-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ②：</strong>ブラックリスト/ホワイトリストを切り替えて比較テストに正解！</span>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon">STEP 1：スマホ通知を鑑定して「🚨 詐欺・危険」か「🟢 安全な対処」か撃ち抜け！（全3件）</div>
+                    <div class="phone-case-card">
+                        <div class="phone-bar">
+                            <span id="l3-mail-counter">通知 1 / 3</span>
+                            <span id="l3-mail-sender" class="phone-sender"></span>
+                        </div>
+                        <div class="phone-body">
+                            <h4 id="l3-mail-subject"></h4>
+                            <p id="l3-mail-body"></p>
+                            <div id="l3-mail-url" class="phone-url"></div>
+                        </div>
+                        <div class="judge-btns">
+                            <button type="button" id="btn-l3-scam" class="btn-danger" onclick="answerMailCase(true)">🚨
+                                詐欺・危険（リンクを押さず無視/公式確認！）</button>
+                            <button type="button" id="btn-l3-safe" class="btn-safe" onclick="answerMailCase(false)">🟢
+                                安全（正規の正しい対処・案内！）</button>
+                        </div>
+                        <div id="l3-mail-fb" class="inline-fb"></div>
+                        <div id="l3-mail-next-row" class="step-action-row" style="display:none;">
+                            <button type="button" id="btn-l3-mail-next" class="btn-action"
+                                onclick="nextMailCase()">次の通知を鑑定する ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon ribbon-gold">STEP 2：2つのフィルタリング方式を切り替えて「未分類サイト」の動きを確認しよう！</div>
+                    <div class="filter-controls">
+                        <button type="button" id="btn-flt-black" class="demo-chip active"
+                            onclick="setFilterMode('black')">⬛ ブラックリスト方式（危険サイトのみ遮断）</button>
+                        <button type="button" id="btn-flt-white" class="demo-chip guide-glow"
+                            onclick="setFilterMode('white')">⬜ ホワイトリスト方式（安全サイトのみ許可）</button>
+                    </div>
+                    <div class="filter-sites-grid" id="l3-sites-grid"></div>
+                    <div class="quiz-inline-card">
+                        <p class="qi-text" id="l3-flt-q">
+                            【確認クイズ】まだ危険リストに登録されていない「未分類の新規サイト」も自動でブロックでき、安全性が高いフィルタリング方式はどっち？</p>
+                        <div id="l3-flt-opts" class="qi-opts"></div>
+                        <div id="l3-flt-fb" class="inline-fb"></div>
+                    </div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l3-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：通知鑑定3件とフィルタリング確認クイズを両方クリアしよう！</div>
+                    <button type="button" id="l3-next-btn" class="btn-success" onclick="goToStage(4)"
+                        style="display:none;">GO! → MISSION 4（PW＆二要素認証）へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION 4 (LAB 4): パスワード強度＆解読時間CRTシミュレータ ＋ 二要素認証ロック -->
+        <section id="screen-stage4" class="screen">
+            <div class="stage-card steel-plate">
+                <div class="stage-head">
+                    <span class="stage-tag">MISSION 4 / 5 // p.23（共通テスト超頻出！）</span>
+                    <h2>🛡️ 最強パスワード工房 ＆ 二要素認証ロック実験室</h2>
+                    <p>リアルタイム総当たり解読時間シミュレータと、<strong>「二要素認証 vs 二段階認証の罠」</strong>を実体験せよ！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l4-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ①：</strong>強度100%（10文字以上・英大小・数字・記号混在）の最強パスワードを作成！</span>
+                    </div>
+                    <div class="mission-pill" id="l4-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>OBJECTIVE ②：</strong>異なる2要素（知識・所有物・生体から2種）で「真の二要素認証」を完成！</span>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon">STEP 1：危険パスワードと最強パスワードの「想定解読時間」を比べよう！</div>
+                    <div class="pw-presets">
+                        <span class="preset-lbl">お試し弾：</span>
+                        <button type="button" class="demo-chip" onclick="applyPwPreset('20090815')">❌
+                            20090815（生年月日）</button>
+                        <button type="button" class="demo-chip" onclick="applyPwPreset('shiba123')">⚠️
+                            shiba123（短く単純）</button>
+                        <button type="button" class="demo-chip guide-glow" id="btn-pw-strong"
+                            onclick="applyPwPreset('Sh1b@_9kX!m2')">✅ Sh1b@_9kX!m2（鉄壁！）</button>
+                    </div>
+                    <div class="pw-input-row">
+                        <input type="text" id="l4-pw-input" class="pw-input" value="20090815"
+                            placeholder="パスワードを入力して実験..." oninput="evaluatePassword(this.value)">
+                        <span id="l4-pw-badge" class="pw-badge weak">危険：0%</span>
+                    </div>
+                    <!-- 新機能：CRT想定総当たり解読時間モニター -->
+                    <div class="crt-crack-panel">
+                        <span class="crt-lbl">⚡ 総当たり攻撃（10億回/秒）想定解読時間：</span>
+                        <strong id="l4-crack-time" class="crt-time-val">0.05秒（瞬殺！）</strong>
+                    </div>
+                    <div class="risk-meter-track">
+                        <div id="l4-pw-bar" class="pw-meter-fill" style="width:15%;"></div>
+                    </div>
+                    <div class="pw-checks" id="l4-pw-checks"></div>
+                    <div id="l4-pw-crack" class="inline-fb show info"></div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon ribbon-gold">STEP 2：下の4カードから「2つ」を選んで、真の「二要素認証ドア」をロックしよう！</div>
+                    <p class="mfa-hint">⚠️
+                        <strong>共通テスト超頻出の罠：</strong>「パスワード」＋「秘密の質問」は両方とも<strong>知識要素</strong>なので「二段階認証」にはなるが<strong>「二要素認証」ではない！</strong>
+                    </p>
+                    <div class="mfa-cards-grid" id="l4-mfa-grid">
+                        <button type="button" class="mfa-card" data-id="pw" data-factor="knowledge"
+                            onclick="toggleMfaCard('pw')">
+                            <span class="mfa-factor-tag tag-k">🔑 知識要素</span>
+                            <strong>パスワード入力</strong>
+                            <small>本人だけが知っている文字列</small>
+                        </button>
+                        <button type="button" class="mfa-card" data-id="secret" data-factor="knowledge"
+                            onclick="toggleMfaCard('secret')">
+                            <span class="mfa-factor-tag tag-k">🔑 知識要素</span>
+                            <strong>秘密の質問</strong>
+                            <small>「ペットの名前は？」など記憶情報</small>
+                        </button>
+                        <button type="button" class="mfa-card guide-glow" data-id="otp" data-factor="possession"
+                            onclick="toggleMfaCard('otp')">
+                            <span class="mfa-factor-tag tag-p">📱 所有物要素</span>
+                            <strong>スマホのワンタイムPW</strong>
+                            <small>手元のスマホに届く1回限りコード</small>
+                        </button>
+                        <button type="button" class="mfa-card guide-glow" data-id="bio" data-factor="biometric"
+                            onclick="toggleMfaCard('bio')">
+                            <span class="mfa-factor-tag tag-b">👆 生体要素</span>
+                            <strong>指紋・顔・虹彩認証</strong>
+                            <small>本人固有の身体的特徴で照合</small>
+                        </button>
+                    </div>
+                    <div class="step-action-row">
+                        <button type="button" id="l4-mfa-verify-btn" class="btn-action" onclick="verifyMfaCombo()"
+                            disabled>🔒 選んだ2枚で認証方式を判定する！</button>
+                    </div>
+                    <div id="l4-mfa-fb" class="inline-fb show info">上の4カードから2つ選んで「判定する」を押してワン！（あえて罠の組み合わせも試してみよう！）</div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l4-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：最強パスワード達成と二要素認証ロック完成でクリア！</div>
+                    <button type="button" id="l4-next-btn" class="btn-success" onclick="goToStage(5)"
+                        style="display:none;">GO! → FINAL WAVE（CRT昇進試験8問）へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL WAVE (STAGE 5): CRTインベーダー防衛レーダー付き 昇進試験8問 -->
+        <section id="screen-stage5" class="screen">
+            <div class="stage-card steel-plate">
+                <div class="stage-head">
+                    <span class="stage-tag">FINAL WAVE // CRTインベーダー防衛試験 全8問</span>
+                    <h2>👾 共通テスト実戦・拒否柴特級警備員 昇進試験</h2>
+                    <p id="exam-mode-desc">迫りくるサイバー脅威インベーダー8体を正解レーザーで全機撃墜せよ！間違えた問題だけ再出撃できるワン！</p>
+                </div>
+
+                <!-- レトロアーケード CRTインベーダー防衛レーダー -->
+                <div class="crt-invader-monitor" aria-label="CRT防衛レーダー">
+                    <div class="crt-top-row">
+                        <span>1UP <strong id="crt-score">000000</strong></span>
+                        <span>HIGH SCORE <strong>050000</strong></span>
+                        <span>CREDIT <strong>99</strong></span>
+                    </div>
+                    <div class="crt-invaders-row" id="crt-invaders-row"></div>
+                    <div class="crt-defense-floor">
+                        <span class="crt-cannon" id="crt-cannon">🐕▲</span>
+                        <span class="crt-status-msg" id="crt-status-msg">TARGET LOCKED: INVADER #1</span>
+                    </div>
+                </div>
+
+                <div id="exam-question-area">
+                    <div class="exam-progress-bar">
+                        <span id="exam-progress-text">WAVE 1 / 8</span>
+                        <span id="exam-score-text">撃墜数：0 / 8</span>
+                    </div>
+                    <div class="exam-q-card">
+                        <span class="exam-tag" id="exam-q-tag">Q1</span>
+                        <p class="exam-q-text" id="exam-q-text"></p>
+                        <div class="exam-opts-list" id="exam-q-opts"></div>
+                        <div id="exam-q-feedback" class="exam-feedback-box"></div>
+                        <div class="exam-next-row" id="exam-next-row" style="display:none;">
+                            <button type="button" id="btn-exam-next" class="btn-primary"
+                                onclick="nextExamQuestion()">次のウェーブへ →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exam-summary-area" style="display:none;">
+                    <div class="exam-summary-box">
+                        <h3 id="exam-summary-title">MISSION RESULT</h3>
+                        <p id="exam-summary-desc"></p>
+                        <div class="exam-summary-btns" id="exam-summary-btns"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- クリア画面 -->
+        <section id="screen-clear" class="screen">
+            <div class="clear-card steel-plate">
+                <div class="ms-marquee">
+                    <span class="ms-tag-red">MISSION ALL OVER!!</span>
+                    <span class="ms-tag-gold">THANK YOU, SHIBA!!</span>
+                    <span class="ms-tag-green">100% DEFENDED</span>
+                </div>
+                <div class="clear-frame">
+                    <img src="./clear_shiba.svg" alt="特級警備員シバ警備長" class="clear-img">
+                </div>
+                <h2 class="clear-title">特級サイバー拒否柴 認定！</h2>
+                <p class="clear-sub">第1章（p.18〜p.23）：個人情報・匿名加工・SNS防衛・フィッシング・フィルタリング・二要素認証を完全防衛ワン！</p>
+
+                <div class="ms-clear-stats">
+                    <div class="ms-stat-box"><span>TOTAL SCORE</span><strong id="clear-ms-score">000000</strong></div>
+                    <div class="ms-stat-box"><span>POW RESCUED</span><strong id="clear-ms-pow">5 / 5</strong></div>
+                    <div class="ms-stat-box"><span>FINAL ARMS</span><strong id="clear-ms-arms">S-2FA CANNON</strong>
+                    </div>
+                </div>
+
+                <div class="stamp-grid">
+                    <div class="stamp-item"><span>🪖</span><strong>1. 個人情報＆オプトイン</strong><small>4分類＆Cookie</small></div>
+                    <div class="stamp-item"><span>📸</span><strong>2. SNS防衛＆肖像権</strong><small>5か所消去＆パブリシティ</small>
+                    </div>
+                    <div class="stamp-item"><span>🎣</span><strong>3. 詐欺＆フィルタ</strong><small>フィッシング＆ホワイト</small></div>
+                    <div class="stamp-item"><span>🛡️</span><strong>4. PW＆二要素認証</strong><small>異要素ロック達成</small></div>
+                    <div class="stamp-item"><span>👾</span><strong>5. CRT昇進試験 8問</strong><small
+                            id="clear-exam-stamp">全8体撃墜！</small></div>
+                </div>
+
+                <div class="passcode-card">
+                    <div class="passcode-head">📋 Google Classroom 提出用あいことば</div>
+                    <div class="passcode-row">
+                        <span id="passcode-text">ジオタグ消して二要素認証でフィッシングを拒否する柴犬</span>
+                        <button type="button" class="btn-copy" onclick="copyPasscode()">📋 コピー</button>
+                    </div>
+                    <div id="copy-msg" class="copy-msg" style="display:none;">コピーしたワン！Classroomに貼ったら14時間寝るワン！</div>
+                </div>
+
+                <div class="title-cta">
+                    <button type="button" class="btn-primary" onclick="jumpToStage(5)">🔁 CRT昇進試験8問にもう一度出撃</button>
+                    <button type="button" class="btn-outline" onclick="jumpToStage(1)">🔄 MISSION 1 からもう一度遊ぶ</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="sec-footer">BGM: 魔王魂</footer>
+
+    <audio id="bgm-title" loop src="./bgm_title.mp3" preload="none"></audio>
+    <audio id="bgm-main" loop src="./bgm_main.mp3" preload="none"></audio>
+
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./main.js?v=shiba_ms_2.0"></script>
+    <script src="./suite_exam.js"></script>
+</body>
+
+</html>

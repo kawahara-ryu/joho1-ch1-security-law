@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="120" fill="#A7F3D0"/>
+  <circle cx="120" cy="120" r="114" fill="none" stroke="#0F172A" stroke-width="8"/>
+  <!-- Ears -->
+  <polygon points="56,104 42,46 96,78" fill="#F59E0B" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="184,104 198,46 144,78" fill="#F59E0B" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Head -->
+  <path d="M40,136 C36,84 74,64 120,64 C166,64 204,84 200,136 C198,176 174,198 120,198 C66,198 42,176 40,136 Z"
+        fill="#F59E0B" stroke="#0F172A" stroke-width="6"/>
+  <path d="M46,148 C54,128 80,126 98,138 C110,146 130,146 142,138 C160,126 186,128 194,148 C192,178 168,195 120,195 C72,195 48,178 46,148 Z"
+        fill="#FEF3C7"/>
+  <!-- Guard Cap -->
+  <g transform="translate(74, 30) rotate(-7)">
+    <path d="M10,38 C12,10 80,10 82,38 Z" fill="#1E293B" stroke="#0F172A" stroke-width="5"/>
+    <rect x="2" y="34" width="88" height="11" rx="5" fill="#0F172A"/>
+    <rect x="29" y="16" width="34" height="16" rx="4" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>
+    <text x="46" y="28" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="10" fill="#0F172A">2FA</text>
+  </g>
+  <!-- Deadpan eyes -->
+  <circle cx="86" cy="126" r="19" fill="#FFFFFF" stroke="#0F172A" stroke-width="5"/>
+  <circle cx="81" cy="128" r="4" fill="#0F172A"/>
+  <circle cx="154" cy="126" r="19" fill="#FFFFFF" stroke="#0F172A" stroke-width="5"/>
+  <circle cx="159" cy="124" r="4" fill="#0F172A"/>
+  <!-- Nose & tooth -->
+  <ellipse cx="120" cy="148" rx="10" ry="7" fill="#0F172A"/>
+  <path d="M100,164 Q120,172 140,164" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="115" y="166" width="10" height="11" rx="3" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+  <!-- Sweat drop -->
+  <path d="M186,102 C186,102 198,118 190,127 C183,134 174,127 178,118 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="3.5"/>
+</svg>
+
